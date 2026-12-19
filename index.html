@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>單元一｜教科應用與挑戰觀察表</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts：思源黑體與復古漫畫感字體 -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- 引入 FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --pop-yellow: #FFD60A;
+            --pop-red: #FF2A54;
+            --pop-blue: #00BBF9;
+            --pop-cream: #FFF8E7;
+            --pop-purple: #9B5DE5;
+            --ink-black: #18181B;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--pop-cream);
+            color: var(--ink-black);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* 動態普普藝術半調波點背景 (Ben-Day Dots) */
+        .pop-dots-bg {
+            background-color: #FFF6DC;
+            background-image: 
+                radial-gradient(#FF2A54 2.2px, transparent 2.2px),
+                radial-gradient(#00BBF9 2.2px, #FFF6DC 2.2px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+            animation: moveDots 18s linear infinite;
+        }
+
+        @keyframes moveDots {
+            0% { background-position: 0 0, 18px 18px; }
+            100% { background-position: 36px 36px, 54px 54px; }
+        }
+
+        /* 漫畫粗黑邊框與硬陰影 */
+        .comic-box {
+            border: 4px solid var(--ink-black);
+            box-shadow: 6px 6px 0px var(--ink-black);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .comic-box-sm {
+            border: 3px solid var(--ink-black);
+            box-shadow: 4px 4px 0px var(--ink-black);
+        }
+
+        /* 普普按鈕動態回饋（優化手機觸控點擊體驗） */
+        .pop-btn {
+            border: 3px solid var(--ink-black);
+            box-shadow: 4px 4px 0px var(--ink-black);
+            transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .pop-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 6px 6px 0px var(--ink-black);
+        }
+        .pop-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px var(--ink-black);
+        }
+
+        /* 動態漂浮漫畫貼紙 */
+        @keyframes floatSticker {
+            0%, 100% { transform: translateY(0px) rotate(-5deg); }
+            50% { transform: translateY(-7px) rotate(-1deg); }
+        }
+        @keyframes pulseStar {
+            0%, 100% { transform: scale(1) rotate(8deg); }
+            50% { transform: scale(1.08) rotate(12deg); }
+        }
+        .sticker-float {
+            animation: floatSticker 3.2s ease-in-out infinite;
+        }
+        .sticker-pulse {
+            animation: pulseStar 2.6s ease-in-out infinite;
+        }
+
+        /* 復古輸入框樣式（確保手機輸入字體 >= 16px 避免 iOS 自動放大畫面） */
+        .retro-input {
+            border: 3px solid var(--ink-black);
+            background-color: #FFFFFF;
+            font-size: 16px;
+            transition: all 0.15s ease;
+        }
+        .retro-input:focus {
+            outline: none;
+            background-color: #FFFBEB;
+            box-shadow: 4px 4px 0px #00BBF9;
+        }
+
+        /* 復古條紋標頭 */
+        .retro-stripes {
+            background: repeating-linear-gradient(
+                -45deg,
+                #FFD60A,
+                #FFD60A 12px,
+                #FFC300 12px,
+                #FFC300 24px
+            );
+        }
+
+        /* 普普爆炸鋸齒標籤 */
+        .pop-burst {
+            clip-path: polygon(50% 0%, 63% 12%, 82% 5%, 83% 24%, 100% 30%, 90% 47%, 100% 65%, 82% 71%, 80% 90%, 62% 84%, 50% 100%, 38% 84%, 20% 90%, 18% 71%, 0% 65%, 10% 47%, 0% 30%, 17% 24%, 18% 5%, 37% 12%);
+        }
+
+        .font-comic-en {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 1.5px;
+        }
+    </style>
+</head>
+<body class="pop-dots-bg min-h-screen pb-16">
+
+    <!-- 頂部導覽列：切換學生填寫端 / 教師檢視後台 -->
+    <nav class="bg-[#18181B] text-white border-b-4 border-black sticky top-0 z-40 px-3 sm:px-4 py-3">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span class="bg-[#FFD60A] text-black font-black px-2.5 py-1 rounded-md border-2 border-white text-xs sm:text-sm transform -rotate-2">
+                    UNIT 01
+                </span>
+                <span class="font-bold text-sm sm:text-base tracking-wide text-[#FFF8E7]">
+                    教科人新生學習與轉型
+                </span>
+            </div>
+
+            <!-- 視角切換按鈕組（獨立分頁切換） -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" id="tab-student" onclick="switchView('student')" class="pop-btn bg-[#00BBF9] text-black font-black px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm flex items-center gap-1.5 ring-4 ring-white">
+                    <i class="fa-solid fa-pencil"></i> 學生填寫表單
+                </button>
+                <button type="button" id="tab-teacher" onclick="requestTeacherAccess()" class="pop-btn bg-[#FFD60A] text-black font-black px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm flex items-center gap-1.5 relative">
+                    <i id="teacher-lock-icon" class="fa-solid fa-lock"></i> 教師後台狀態
+                    <span id="badge-count" class="bg-[#FF2A54] text-white text-xs font-black px-2 py-0.5 rounded-full border-2 border-black ml-0.5">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- 視角一：學生填寫端介面（手機 & 電腦自適應）   -->
+    <!-- ========================================== -->
+    <main id="view-student" class="max-w-4xl mx-auto px-3 sm:px-4 pt-6 sm:pt-8 space-y-6 sm:space-y-8 relative">
+
+        <!-- 動態普普裝飾 SVG（電腦版右上角爆炸貼紙） -->
+        <div class="hidden xl:flex fixed right-6 top-24 z-30 pointer-events-none sticker-pulse">
+            <div class="w-28 h-28 bg-[#FF2A54] pop-burst flex flex-col items-center justify-center text-white text-center p-2 shadow-xl">
+                <span class="font-comic-en text-xl leading-none text-[#FFD60A] drop-shadow">POP!</span>
+                <span class="font-black text-xs leading-tight mt-0.5">單元一<br>觀察任務</span>
+            </div>
+        </div>
+
+        <!-- 標題與活動說明卡片 -->
+        <header class="comic-box bg-white rounded-2xl overflow-hidden relative">
+            <div class="retro-stripes border-b-4 border-black px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                <span class="bg-black text-[#FFD60A] font-black px-3 py-1 text-xs sm:text-sm rounded tracking-wider">
+                    單元一｜認識教科的現況和挑戰
+                </span>
+            </div>
+
+            <div class="p-5 sm:p-8 bg-white relative">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                    <div class="space-y-3 flex-1">
+                        <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-black drop-shadow-[2px_2px_0px_#FFD60A]">
+                            教科應用與挑戰觀察表
+                        </h1>
+                        <div class="bg-[#E0F7FA] border-3 border-black rounded-xl p-3.5 text-sm sm:text-base font-bold leading-relaxed flex flex-col sm:flex-row items-start gap-2.5">
+                            <span class="bg-[#00BBF9] text-black font-black px-2.5 py-0.5 rounded border-2 border-black shrink-0 text-xs mt-0.5">活動目的</span>
+                            <p>觀察教育科技的實際應用、比較 AI 導入前後的差異，並理解教育科技面臨的挑戰。<span class="text-[#FF2A54] underline decoration-wavy">每欄以一至兩句簡要回答即可！</span></p>
+                        </div>
+                    </div>
+
+                    <!-- 復古動態漫畫插圖 -->
+                    <div class="shrink-0 mx-auto md:mx-0 sticker-float">
+                        <svg width="115" height="100" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="22" y="20" width="96" height="68" rx="8" fill="#18181B"/>
+                            <rect x="16" y="14" width="96" height="68" rx="8" fill="#FFD60A" stroke="#18181B" stroke-width="4"/>
+                            <rect x="24" y="22" width="80" height="46" rx="4" fill="#00BBF9" stroke="#18181B" stroke-width="3"/>
+                            <polygon points="68,27 52,47 64,47 58,63 78,42 65,42" fill="#FF2A54" stroke="#18181B" stroke-width="2.5" stroke-linejoin="round"/>
+                            <path d="M48 82 L80 82 L88 98 L40 98 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="4" stroke-linejoin="round"/>
+                            <rect x="30" y="98" width="68" height="10" rx="4" fill="#FF2A54" stroke="#18181B" stroke-width="3.5"/>
+                            <polygon points="122,10 125,18 133,20 125,23 122,31 119,23 111,20 119,18" fill="#FF2A54" stroke="#18181B" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- 學生基本資料填寫區 -->
+                <div class="mt-6 pt-5 border-t-4 border-dashed border-black grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="stu-name" class="block font-black text-sm mb-1.5 flex items-center gap-1.5">
+                            <span class="w-3 h-3 bg-[#FF2A54] border-2 border-black inline-block"></span>
+                            姓名 <span class="text-[#FF2A54]">*</span>
+                        </label>
+                        <input type="text" id="stu-name" placeholder="請輸入你的真實姓名" class="retro-input w-full px-4 py-3 rounded-xl font-bold">
+                    </div>
+                    <div>
+                        <label for="stu-id" class="block font-black text-sm mb-1.5 flex items-center gap-1.5">
+                            <span class="w-3 h-3 bg-[#00BBF9] border-2 border-black inline-block"></span>
+                            學號 <span class="text-[#FF2A54]">*</span>
+                        </label>
+                        <input type="text" id="stu-id" placeholder="例如：413730XXX" class="retro-input w-full px-4 py-3 rounded-xl font-bold font-mono">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 觀察表表單主體 -->
+        <form id="observation-form" onsubmit="handleStudentSubmit(event)" class="space-y-6 sm:space-y-8">
+
+            <!-- ========================================== -->
+            <!-- 一、教育科技應用觀察（目標 1-1）              -->
+            <!-- ========================================== -->
+            <section class="comic-box bg-white rounded-2xl overflow-hidden">
+                <div class="bg-[#00BBF9] border-b-4 border-black px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-2xl font-black text-black flex items-center gap-2">
+                        <span class="bg-white border-2 border-black w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-sm sm:text-base">一</span>
+                        教育科技應用觀察
+                    </h2>
+                    <span class="bg-black text-white text-xs font-black px-3 py-1 rounded-full">目標 1-1</span>
+                </div>
+
+                <div class="p-4 sm:p-6 space-y-5">
+                    <p class="font-bold text-sm sm:text-base text-slate-800 bg-[#FFF8E7] border-2 border-black rounded-lg px-4 py-2.5">
+                        <i class="fa-solid fa-lightbulb text-[#FF2A54] mr-1.5"></i>
+                        根據單元教材或自身學習經驗，列出<strong>兩項</strong>教育科技應用，說明用途及對學習的幫助。
+                    </p>
+
+                    <!-- 手機友善卡片式雙欄設計（手機直向堆疊、平板/電腦並排，免左右滑動） -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- 應用一卡片 -->
+                        <div class="border-4 border-black rounded-xl overflow-hidden bg-[#FFFDF7]">
+                            <div class="bg-[#FFE566] border-b-4 border-black px-4 py-2.5 font-black text-base flex items-center gap-2">
+                                <span class="bg-black text-white text-xs px-2 py-0.5 rounded">01</span> 應用一
+                            </div>
+                            <div class="p-4 space-y-3.5">
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">工具或應用名稱 <span class="text-[#FF2A54]">*</span></label>
+                                    <input type="text" id="app1-name" required placeholder="例：Google Classroom / Kahoot!" class="retro-input w-full p-2.5 rounded-lg font-bold">
+                                </div>
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">實際使用情境 <span class="text-[#FF2A54]">*</span></label>
+                                    <textarea id="app1-context" rows="2" required placeholder="簡述在什麼課堂或活動中使用？" class="retro-input w-full p-2.5 rounded-lg font-medium"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">對教學或學習的幫助 <span class="text-[#FF2A54]">*</span></label>
+                                    <textarea id="app1-help" rows="2" required placeholder="一至兩句說明帶來的幫助..." class="retro-input w-full p-2.5 rounded-lg font-medium"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 應用二卡片 -->
+                        <div class="border-4 border-black rounded-xl overflow-hidden bg-[#FFFDF7]">
+                            <div class="bg-[#FFD60A] border-b-4 border-black px-4 py-2.5 font-black text-base flex items-center gap-2">
+                                <span class="bg-[#FF2A54] text-white text-xs px-2 py-0.5 rounded border border-black">02</span> 應用二
+                            </div>
+                            <div class="p-4 space-y-3.5">
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">工具或應用名稱 <span class="text-[#FF2A54]">*</span></label>
+                                    <input type="text" id="app2-name" required placeholder="例：Canva / ChatGPT / Padlet" class="retro-input w-full p-2.5 rounded-lg font-bold">
+                                </div>
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">實際使用情境 <span class="text-[#FF2A54]">*</span></label>
+                                    <textarea id="app2-context" rows="2" required placeholder="簡述在什麼課堂或活動中使用？" class="retro-input w-full p-2.5 rounded-lg font-medium"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block font-black text-xs sm:text-sm mb-1 text-slate-700">對教學或學習的幫助 <span class="text-[#FF2A54]">*</span></label>
+                                    <textarea id="app2-help" rows="2" required placeholder="一至兩句說明帶來的幫助..." class="retro-input w-full p-2.5 rounded-lg font-medium"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 二、AI 導入前後差異比較（目標 1-2）           -->
+            <!-- ========================================== -->
+            <section class="comic-box bg-white rounded-2xl overflow-hidden">
+                <div class="bg-[#FF2A54] border-b-4 border-black px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-2xl font-black text-white drop-shadow-[2px_2px_0px_#000] flex items-center gap-2">
+                        <span class="bg-[#FFD60A] text-black border-2 border-black w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-sm sm:text-base">二</span>
+                        AI 導入前後差異比較
+                    </h2>
+                    <span class="bg-[#FFD60A] text-black border-2 border-black text-xs font-black px-3 py-1 rounded-full">目標 1-2</span>
+                </div>
+
+                <div class="p-4 sm:p-6 space-y-4">
+                    <p class="font-bold text-sm sm:text-base text-slate-800 bg-[#FFF8E7] border-2 border-black rounded-lg px-4 py-2.5">
+                        <i class="fa-solid fa-bolt text-[#00BBF9] mr-1.5"></i>
+                        選擇一項<strong>教學設計、教材製作或學習活動</strong>，比較導入 AI 前後的差異（每欄 1～2 句簡要回答）。
+                    </p>
+
+                    <div class="space-y-4 border-4 border-black rounded-xl p-4 sm:p-5 bg-[#FFFDF7]">
+                        <div>
+                            <label class="block font-black text-sm mb-1.5">選擇的應用情境 <span class="text-[#FF2A54]">*</span></label>
+                            <input type="text" id="ai-scenario" required placeholder="例：製作單元教學簡報與圖片素材 / 整理課程筆記" class="retro-input w-full p-3 rounded-lg font-bold">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-black text-sm mb-1.5 flex items-center gap-1.5">
+                                    <span class="bg-slate-700 text-white text-xs px-2 py-0.5 rounded">BEFORE</span> 導入 AI 前的執行方式 <span class="text-[#FF2A54]">*</span>
+                                </label>
+                                <textarea id="ai-before" rows="3" required placeholder="過去沒有 AI 時，需要如何手動搜尋、排版或製作？" class="retro-input w-full p-3 rounded-lg font-medium"></textarea>
+                            </div>
+                            <div>
+                                <label class="block font-black text-sm mb-1.5 flex items-center gap-1.5">
+                                    <span class="bg-[#00BBF9] text-black border border-black text-xs px-2 py-0.5 rounded">AFTER</span> 導入 AI 後的執行方式 <span class="text-[#FF2A54]">*</span>
+                                </label>
+                                <textarea id="ai-after" rows="3" required placeholder="現在導入 AI 工具後，流程變成怎麼樣？" class="retro-input w-full p-3 rounded-lg font-medium"></textarea>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-black text-sm mb-1.5 flex items-center gap-1.5">
+                                <span class="bg-[#FFD60A] text-black border border-black text-xs px-2 py-0.5 rounded">PLUS+</span> AI 帶來的改變或優點 <span class="text-[#FF2A54]">*</span>
+                            </label>
+                            <textarea id="ai-benefit" rows="2" required placeholder="節省了多少時間、提升了什麼品質或互動性？" class="retro-input w-full p-3 rounded-lg font-medium"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- 三、教育科技挑戰分析（目標 1-3）              -->
+            <!-- ========================================== -->
+            <section class="comic-box bg-white rounded-2xl overflow-hidden">
+                <div class="bg-[#9B5DE5] border-b-4 border-black px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2">
+                    <h2 class="text-lg sm:text-2xl font-black text-white drop-shadow-[2px_2px_0px_#000] flex items-center gap-2">
+                        <span class="bg-[#FFD60A] text-black border-2 border-black w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-sm sm:text-base">三</span>
+                        教育科技挑戰分析
+                    </h2>
+                    <span class="bg-white text-black border-2 border-black text-xs font-black px-3 py-1 rounded-full">目標 1-3</span>
+                </div>
+
+                <div class="p-4 sm:p-6 space-y-5">
+                    <p class="font-bold text-sm sm:text-base text-slate-800 bg-[#FFF8E7] border-2 border-black rounded-lg px-4 py-2.5">
+                        <i class="fa-solid fa-triangle-exclamation text-[#FF2A54] mr-1.5"></i>
+                        選擇<strong>一項</strong>目前教育科技面臨的挑戰（可單選或複選主題），並說明可能造成的影響。
+                    </p>
+
+                    <!-- 普普風格複選核取方塊組（大觸控區域設計） -->
+                    <div class="bg-[#F3E8FF] border-3 border-black rounded-xl p-4 space-y-3">
+                        <p class="font-black text-sm text-black">請勾選觀察的挑戰議題：</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 font-bold text-sm">
+                            <label class="flex items-center gap-2.5 bg-white border-2 border-black px-3.5 py-3 rounded-lg cursor-pointer hover:bg-[#FFD60A] transition">
+                                <input type="checkbox" name="challenge-topic" value="資料正確性" class="w-5 h-5 accent-[#FF2A54]">
+                                <span>資料正確性</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white border-2 border-black px-3.5 py-3 rounded-lg cursor-pointer hover:bg-[#FFD60A] transition">
+                                <input type="checkbox" name="challenge-topic" value="著作權問題" class="w-5 h-5 accent-[#FF2A54]">
+                                <span>著作權問題</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white border-2 border-black px-3.5 py-3 rounded-lg cursor-pointer hover:bg-[#FFD60A] transition">
+                                <input type="checkbox" name="challenge-topic" value="學習資源與能力落差" class="w-5 h-5 accent-[#FF2A54]">
+                                <span>學習資源與能力落差</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white border-2 border-black px-3.5 py-3 rounded-lg cursor-pointer hover:bg-[#FFD60A] transition">
+                                <input type="checkbox" name="challenge-topic" value="過度依賴科技" class="w-5 h-5 accent-[#FF2A54]">
+                                <span>過度依賴科技</span>
+                            </label>
+                            <label class="flex items-center gap-2.5 bg-white border-2 border-black px-3.5 py-3 rounded-lg cursor-pointer hover:bg-[#FFD60A] transition">
+                                <input type="checkbox" name="challenge-topic" value="科技更新速度過快" class="w-5 h-5 accent-[#FF2A54]">
+                                <span>科技更新速度過快</span>
+                            </label>
+                            <div class="flex items-center gap-2 bg-white border-2 border-black px-3.5 py-2.5 rounded-lg">
+                                <input type="checkbox" id="chk-other" name="challenge-topic" value="其他" class="w-5 h-5 accent-[#FF2A54] shrink-0">
+                                <span class="shrink-0">其他：</span>
+                                <input type="text" id="challenge-other-text" placeholder="請填寫" oninput="document.getElementById('chk-other').checked = this.value.trim() !== ''" class="border-b-2 border-black w-full text-sm focus:outline-none font-bold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 挑戰說明卡片 -->
+                    <div class="space-y-4 border-4 border-black rounded-xl p-4 sm:p-5 bg-[#FFFDF7]">
+                        <div>
+                            <label class="block font-black text-sm mb-1.5">挑戰的具體說明 <span class="text-[#FF2A54]">*</span></label>
+                            <textarea id="challenge-desc" rows="2" required placeholder="舉例說明這個挑戰在實際使用時會發生什麼狀況？" class="retro-input w-full p-3 rounded-lg font-medium"></textarea>
+                        </div>
+                        <div>
+                            <label class="block font-black text-sm mb-1.5">對教師或學生造成的影響 <span class="text-[#FF2A54]">*</span></label>
+                            <textarea id="challenge-impact" rows="2" required placeholder="如果沒有注意這個挑戰，會對老師備課或學生學習造成什麼負面影響？" class="retro-input w-full p-3 rounded-lg font-medium"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 範例模式提醒橫幅（點擊參考範例時顯示） -->
+            <div id="demo-warning-banner" class="hidden comic-box-sm bg-[#FF2A54] text-white rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="bg-[#FFD60A] text-black font-black px-2.5 py-1 rounded border-2 border-black text-xs shrink-0">
+                        <i class="fa-solid fa-eye"></i> 範例參考模式
+                    </span>
+                    <p class="font-black text-sm">目前顯示的是「統一標準範例」，此狀態無法直接送出繳交！請清空後填寫你自己的觀察內容。</p>
+                </div>
+                <button type="button" onclick="clearDemoMode()" class="pop-btn bg-white text-black font-black px-4 py-2.5 rounded-lg text-xs shrink-0">
+                    <i class="fa-solid fa-eraser mr-1"></i> 清空範例・開始自己填寫
+                </button>
+            </div>
+
+            <!-- 底部送出按鈕區塊 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                <button type="button" id="btn-demo-toggle" onclick="toggleDemoReference()" class="pop-btn w-full sm:w-auto justify-center bg-white text-black font-black px-5 py-3.5 rounded-xl text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-[#9B5DE5]"></i> 查看統一範例參考（僅供參考・不可繳交）
+                </button>
+                <button type="submit" id="btn-submit-form" class="pop-btn w-full sm:w-auto justify-center bg-[#FFD60A] hover:bg-[#FFC300] text-black font-black px-8 sm:px-10 py-4 rounded-2xl text-base sm:text-xl flex items-center gap-3">
+                    <i class="fa-solid fa-paper-plane text-[#FF2A54]"></i> 送出我的觀察表！
+                </button>
+            </div>
+        </form>
+
+        <!-- 學生繳交成功確認卡片 -->
+        <div id="student-success-card" class="hidden comic-box bg-[#E0F7FA] rounded-2xl p-6 text-center space-y-3">
+            <div class="inline-flex items-center justify-center w-14 h-14 bg-[#22C55E] border-3 border-black rounded-full text-2xl text-black shadow-md">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-black">太棒了！你的觀察表已成功送出！</h3>
+            <p id="success-stu-info" class="font-bold text-slate-700 text-sm">資料已記錄完成，老師可於後台檢視你的學習成果。</p>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 教師後台密碼鎖驗證 Modal (密碼: 0000)        -->
+    <!-- ========================================== -->
+    <div id="password-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="comic-box bg-[#FFF8E7] rounded-2xl max-w-sm w-full p-6 space-y-5 relative">
+            <div class="flex items-center justify-between border-b-4 border-black pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="bg-[#FF2A54] text-white w-8 h-8 rounded-lg border-2 border-black flex items-center justify-center">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <h3 class="text-lg sm:text-xl font-black">教師後台密碼驗證</h3>
+                </div>
+                <button type="button" onclick="closePasswordModal()" class="pop-btn bg-white text-black w-8 h-8 rounded-lg flex items-center justify-center font-black text-sm">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="verifyTeacherPassword(event)" class="space-y-4">
+                <p class="text-sm font-bold text-slate-700">此區域僅限授課教師與助教檢視，請輸入管理密碼：</p>
+                <div>
+                    <input type="password" inputmode="numeric" id="teacher-pwd-input" maxlength="10" placeholder="請輸入密碼" class="retro-input w-full px-4 py-3 rounded-xl font-black text-center text-xl tracking-widest">
+                    <p id="pwd-error-msg" class="text-xs font-black text-[#FF2A54] mt-1.5 hidden">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i> 密碼錯誤，請重新輸入！
+                    </p>
+                </div>
+                <div class="flex gap-2.5 pt-1">
+                    <button type="button" onclick="closePasswordModal()" class="pop-btn bg-white text-black font-black flex-1 py-3 rounded-xl text-sm">
+                        取消
+                    </button>
+                    <button type="submit" class="pop-btn bg-[#FFD60A] text-black font-black flex-1 py-3 rounded-xl text-sm">
+                        <i class="fa-solid fa-unlock mr-1"></i> 解鎖進入
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 視角二：教師後台檢視狀態介面（獨立分頁）       -->
+    <!-- ========================================== -->
+    <section id="view-teacher" class="max-w-5xl mx-auto px-3 sm:px-4 pt-6 sm:pt-8 space-y-6 hidden">
+        
+        <!-- 後台標頭與統計數據卡片 -->
+        <div class="comic-box bg-white rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 border-b-4 border-black pb-4 mb-6">
+                <div>
+                    <span class="bg-[#FF2A54] text-white text-xs font-black px-2.5 py-1 rounded border-2 border-black">TEACHER DASHBOARD</span>
+                    <h2 class="text-xl sm:text-3xl font-black mt-1.5">教師後台｜學生作答狀態總覽</h2>
+                    <p class="text-xs sm:text-sm font-bold text-slate-600 mt-0.5 flex items-center gap-2">
+                        <span>即時檢視新生填寫進度、目標達成情形與挑戰議題分布</span>
+                        <span id="cloud-sync-badge" class="bg-[#E0F7FA] text-black border border-black px-2 py-0.5 rounded text-xs font-black">連線中...</span>
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="exportCSV()" class="pop-btn bg-[#00BBF9] text-black font-black px-3.5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-file-csv"></i> 匯出 CSV 成績單
+                    </button>
+                    <button type="button" onclick="clearAllSubmissions()" class="pop-btn bg-white text-black font-black px-3.5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash-can text-[#FF2A54]"></i> 清空本機紀錄
+                    </button>
+                    <button type="button" onclick="lockAndExitTeacher()" class="pop-btn bg-[#FF2A54] text-white font-black px-3.5 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock"></i> 上鎖並返回表單
+                    </button>
+                </div>
+            </div>
+
+            <!-- 數據統計小卡 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="comic-box-sm bg-[#FFD60A] p-4 rounded-xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-black uppercase">已繳交人數</p>
+                        <p id="stat-total" class="text-3xl font-black mt-1">0 人</p>
+                    </div>
+                    <i class="fa-solid fa-users text-3xl text-black/80"></i>
+                </div>
+                <div class="comic-box-sm bg-[#00BBF9] p-4 rounded-xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-black uppercase">完整作答率 (目標 1-1~1-3)</p>
+                        <p class="text-3xl font-black mt-1">100%</p>
+                    </div>
+                    <i class="fa-solid fa-circle-check text-3xl text-black/80"></i>
+                </div>
+                <div class="comic-box-sm bg-[#FF2A54] text-white p-4 rounded-xl flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-black uppercase text-[#FFD60A]">最多人關注挑戰</p>
+                        <p id="stat-top-challenge" class="text-xl font-black mt-1">尚無資料</p>
+                    </div>
+                    <i class="fa-solid fa-fire text-3xl text-[#FFD60A]"></i>
+                </div>
+            </div>
+
+            <!-- 搜尋篩選列 -->
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-500"></i>
+                    <input type="text" id="teacher-search" onkeyup="renderTeacherTable()" placeholder="搜尋學生姓名、學號或關鍵字..." class="retro-input w-full pl-10 pr-4 py-2.5 rounded-xl font-bold text-sm">
+                </div>
+                <select id="teacher-filter" onchange="renderTeacherTable()" class="retro-input px-4 py-2.5 rounded-xl font-bold text-sm bg-white">
+                    <option value="ALL">顯示全部挑戰議題</option>
+                    <option value="資料正確性">資料正確性</option>
+                    <option value="著作權問題">著作權問題</option>
+                    <option value="學習資源與能力落差">學習資源與能力落差</option>
+                    <option value="過度依賴科技">過度依賴科技</option>
+                    <option value="科技更新速度過快">科技更新速度過快</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 學生繳交清單卡片 -->
+        <div class="comic-box bg-white rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full border-collapse text-left min-w-[640px]">
+                    <thead>
+                        <tr class="bg-black text-[#FFD60A] font-black text-sm border-b-4 border-black">
+                            <th class="p-4">狀態</th>
+                            <th class="p-4">學生姓名 / 學號</th>
+                            <th class="p-4">繳交時間</th>
+                            <th class="p-4">觀察應用工具</th>
+                            <th class="p-4">關注挑戰議題</th>
+                            <th class="p-4 text-center">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="teacher-table-body" class="divide-y-4 divide-black font-bold text-sm">
+                        <!-- 由 JavaScript 動態產生學生作答紀錄 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 單一學生完整作答明細 Modal                   -->
+    <!-- ========================================== -->
+    <div id="detail-modal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="comic-box bg-[#FFF8E7] rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="bg-[#FFD60A] border-b-4 border-black px-5 py-4 flex items-center justify-between gap-2">
+                <div>
+                    <span id="modal-stu-badge" class="bg-black text-white text-xs font-mono px-2 py-0.5 rounded">學號</span>
+                    <h3 id="modal-stu-name" class="text-lg sm:text-xl font-black mt-1">學生觀察表回答</h3>
+                    <p id="modal-time" class="text-xs font-bold text-slate-700">繳交時間</p>
+                </div>
+                <button type="button" onclick="closeDetailModal()" class="pop-btn bg-white text-black w-9 h-9 rounded-lg flex items-center justify-center font-black">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modal-content" class="p-5 overflow-y-auto space-y-4 text-sm font-medium">
+                <!-- 由 JS 動態填入詳情 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 自訂普普風提示框 (取代 alert) -->
+    <div id="pop-toast" class="fixed bottom-5 right-5 z-50 transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="comic-box-sm bg-[#FFD60A] text-black px-5 py-3.5 rounded-xl font-black text-sm flex items-center gap-2.5">
+            <i class="fa-solid fa-star text-[#FF2A54] text-lg"></i>
+            <span id="pop-toast-text">已完成操作！</span>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // 教師後台解鎖狀態與範例參考模式狀態
+        let isTeacherUnlocked = false;
+        let isDemoMode = false;
+
+        // 學生作答紀錄陣列（支援雲端同步 + 多重本機永久保存機制）
+        const LOCAL_STORAGE_KEY = 'edtech_unit1_observations_v1';
+        let submissions = [];
+        let db = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // 從本機讀取已永久保存的紀錄（雙重備援讀取）
+        function loadLocalSubmissions() {
+            try {
+                const raw = window.localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.warn("localStorage 讀取受限:", e);
+            }
+            try {
+                if (window.name && window.name.startsWith('EDTECH_U1:')) {
+                    return JSON.parse(window.name.slice(10));
+                }
+            } catch (e) {}
+            return [];
+        }
+
+        // 將紀錄永久寫入本機儲存空間（確保關掉重開不遺失）
+        function saveLocalSubmissions(list) {
+            const serialized = JSON.stringify(list);
+            try {
+                window.localStorage.setItem(LOCAL_STORAGE_KEY, serialized);
+            } catch (e) {
+                console.warn("localStorage 寫入受限:", e);
+            }
+            try {
+                window.name = 'EDTECH_U1:' + serialized;
+            } catch (e) {}
+        }
+
+        // 初始化雲端連線與本機持久化同步
+        async function initCloudSync() {
+            const syncBadge = document.getElementById('cloud-sync-badge');
+            submissions = loadLocalSubmissions();
+            updateDashboardStats();
+            renderTeacherTable();
+
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+                    if (syncBadge) {
+                        syncBadge.innerText = '已啟用本機永久保存';
+                        syncBadge.className = 'bg-[#FFD60A] text-black border border-black px-2 py-0.5 rounded text-xs font-black';
+                    }
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                if (syncBadge) {
+                    syncBadge.innerText = '雲端＋本機雙重永久同步中';
+                    syncBadge.className = 'bg-[#22C55E] text-black border border-black px-2 py-0.5 rounded text-xs font-black';
+                }
+
+                // 監聽公開作答集合（所有學生填寫後即時更新並永久保留）
+                const obsRef = collection(db, 'artifacts', appId, 'public', 'data', 'observations');
+                onSnapshot(obsRef, (snapshot) => {
+                    const cloudList = [];
+                    snapshot.forEach((docSnap) => {
+                        const data = docSnap.data();
+                        cloudList.push({
+                            docId: docSnap.id,
+                            ...data
+                        });
+                    });
+                    const mergedMap = new Map();
+                    loadLocalSubmissions().forEach(item => mergedMap.set(String(item.id), item));
+                    cloudList.forEach(item => mergedMap.set(String(item.id), item));
+                    
+                    const list = Array.from(mergedMap.values());
+                    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    submissions = list;
+                    saveLocalSubmissions(submissions);
+                    updateDashboardStats();
+                    renderTeacherTable();
+                }, (error) => {
+                    console.error("同步資料發生錯誤:", error);
+                    if (syncBadge) syncBadge.innerText = '本機永久保存模式';
+                });
+            } catch (err) {
+                console.error("初始化失敗:", err);
+                if (syncBadge) syncBadge.innerText = '本機永久保存模式';
+            }
+        }
+
+        // 統一標準範例內容（供學生參考，不可直接繳交）
+        const UNIFIED_DEMO_DATA = {
+            name: "【範例參考】陳教科（請勿直接繳交）",
+            studentId: "413730000",
+            app1Name: "Google Classroom",
+            app1Context: "在數位學習課程中，用來接收單元教材影片、圖文懶人包與繳交作業。",
+            app1Help: "能清楚掌握每週學習進度，隨時隨地複習課程內容不遺漏。",
+            app2Name: "Kahoot! 互動測驗",
+            app2Context: "課堂結束前，全班一起進行限時搶答測驗以驗收學習成果。",
+            app2Help: "遊戲化競爭機制能大幅提升專注力，並即時發現自己不懂的概念。",
+            aiScenario: "製作單元教學簡報與圖片素材",
+            aiBefore: "需要自己花大量時間上網搜尋免費圖庫、手動去背並逐頁排版。",
+            aiAfter: "使用 AI 工具快速生成符合主題的插圖，並請 AI 協助整理簡報大綱後微調。",
+            aiBenefit: "大幅縮短備課與製作時間，讓創作者能更專注於教學內容設計。",
+            challenges: ["資料正確性", "著作權問題"],
+            challengeDesc: "AI 有時會產生看似合理但實際錯誤的資訊（AI 幻覺），且生成素材的版權歸屬仍在演變中。",
+            challengeImpact: "若師生未經查證便直接引用，可能傳遞錯誤知識或衍生智慧財產權爭議。"
+        };
+
+        // 顯示普普風提示框
+        function showPopToast(msg) {
+            const toast = document.getElementById('pop-toast');
+            document.getElementById('pop-toast-text').innerText = msg;
+            toast.classList.remove('translate-y-28', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-28', 'opacity-0');
+            }, 3400);
+        }
+
+        // 點擊「教師後台狀態」時檢查密碼鎖
+        function requestTeacherAccess() {
+            if (isTeacherUnlocked) {
+                switchView('teacher');
+            } else {
+                const pwdInput = document.getElementById('teacher-pwd-input');
+                const errMsg = document.getElementById('pwd-error-msg');
+                const modal = document.getElementById('password-modal');
+                
+                pwdInput.value = '';
+                errMsg.classList.add('hidden');
+                modal.classList.remove('hidden');
+                setTimeout(() => pwdInput.focus(), 100);
+            }
+        }
+
+        // 關閉密碼驗證視窗
+        function closePasswordModal() {
+            document.getElementById('password-modal').classList.add('hidden');
+        }
+
+        // 驗證教師密碼 (0000)
+        function verifyTeacherPassword(event) {
+            event.preventDefault();
+            const inputPwd = document.getElementById('teacher-pwd-input').value.trim();
+            if (inputPwd === '0000') {
+                isTeacherUnlocked = true;
+                document.getElementById('teacher-lock-icon').className = 'fa-solid fa-unlock';
+                closePasswordModal();
+                showPopToast("密碼驗證成功！歡迎進入教師後台");
+                switchView('teacher');
+            } else {
+                document.getElementById('pwd-error-msg').classList.remove('hidden');
+                document.getElementById('teacher-pwd-input').value = '';
+                document.getElementById('teacher-pwd-input').focus();
+            }
+        }
+
+        // 上鎖並返回學生表單
+        function lockAndExitTeacher() {
+            isTeacherUnlocked = false;
+            document.getElementById('teacher-lock-icon').className = 'fa-solid fa-lock';
+            showPopToast("已重新上鎖教師後台！");
+            switchView('student');
+        }
+
+        // 切換「學生填寫表單」與「教師後台狀態」獨立分頁
+        function switchView(view) {
+            const studentView = document.getElementById('view-student');
+            const teacherView = document.getElementById('view-teacher');
+            const tabStudent = document.getElementById('tab-student');
+            const tabTeacher = document.getElementById('tab-teacher');
+
+            if (view === 'student') {
+                studentView.classList.remove('hidden');
+                teacherView.classList.add('hidden');
+                tabStudent.classList.add('ring-4', 'ring-white');
+                tabTeacher.classList.remove('ring-4', 'ring-white');
+            } else {
+                if (!isTeacherUnlocked) {
+                    requestTeacherAccess();
+                    return;
+                }
+                studentView.classList.add('hidden');
+                teacherView.classList.remove('hidden');
+                tabTeacher.classList.add('ring-4', 'ring-white');
+                tabStudent.classList.remove('ring-4', 'ring-white');
+                renderTeacherTable();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 切換「統一範例參考」模式（填入範例並鎖定送出）
+        function toggleDemoReference() {
+            if (isDemoMode) {
+                clearDemoMode();
+                return;
+            }
+
+            isDemoMode = true;
+            document.getElementById('stu-name').value = UNIFIED_DEMO_DATA.name;
+            document.getElementById('stu-id').value = UNIFIED_DEMO_DATA.studentId;
+            document.getElementById('app1-name').value = UNIFIED_DEMO_DATA.app1Name;
+            document.getElementById('app1-context').value = UNIFIED_DEMO_DATA.app1Context;
+            document.getElementById('app1-help').value = UNIFIED_DEMO_DATA.app1Help;
+            document.getElementById('app2-name').value = UNIFIED_DEMO_DATA.app2Name;
+            document.getElementById('app2-context').value = UNIFIED_DEMO_DATA.app2Context;
+            document.getElementById('app2-help').value = UNIFIED_DEMO_DATA.app2Help;
+            document.getElementById('ai-scenario').value = UNIFIED_DEMO_DATA.aiScenario;
+            document.getElementById('ai-before').value = UNIFIED_DEMO_DATA.aiBefore;
+            document.getElementById('ai-after').value = UNIFIED_DEMO_DATA.aiAfter;
+            document.getElementById('ai-benefit').value = UNIFIED_DEMO_DATA.aiBenefit;
+
+            const checkboxes = document.querySelectorAll('input[name="challenge-topic"]');
+            checkboxes.forEach(cb => {
+                cb.checked = UNIFIED_DEMO_DATA.challenges.includes(cb.value);
+            });
+            document.getElementById('challenge-other-text').value = '';
+            document.getElementById('challenge-desc').value = UNIFIED_DEMO_DATA.challengeDesc;
+            document.getElementById('challenge-impact').value = UNIFIED_DEMO_DATA.challengeImpact;
+
+            // 顯示警示橫幅並變更送出按鈕狀態
+            document.getElementById('demo-warning-banner').classList.remove('hidden');
+            const submitBtn = document.getElementById('btn-submit-form');
+            submitBtn.classList.remove('bg-[#FFD60A]', 'hover:bg-[#FFC300]');
+            submitBtn.classList.add('bg-slate-300', 'text-slate-600', 'cursor-not-allowed');
+            submitBtn.innerHTML = '<i class="fa-solid fa-ban text-[#FF2A54]"></i> 範例模式中（請先清空再自行填寫）';
+
+            const demoBtn = document.getElementById('btn-demo-toggle');
+            demoBtn.innerHTML = '<i class="fa-solid fa-eraser text-[#FF2A54]"></i> 關閉範例並清空表單';
+
+            showPopToast("已載入統一範例！看完後請點「清空表單」自行填答喔！");
+        }
+
+        // 清除範例模式並清空表單
+        function clearDemoMode() {
+            isDemoMode = false;
+            document.getElementById('observation-form').reset();
+            document.getElementById('stu-name').value = '';
+            document.getElementById('stu-id').value = '';
+            document.getElementById('demo-warning-banner').classList.add('hidden');
+
+            const submitBtn = document.getElementById('btn-submit-form');
+            submitBtn.classList.add('bg-[#FFD60A]', 'hover:bg-[#FFC300]');
+            submitBtn.classList.remove('bg-slate-300', 'text-slate-600', 'cursor-not-allowed');
+            submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane text-[#FF2A54]"></i> 送出我的觀察表！';
+
+            const demoBtn = document.getElementById('btn-demo-toggle');
+            demoBtn.innerHTML = '<i class="fa-solid fa-lightbulb text-[#9B5DE5]"></i> 查看統一範例參考（僅供參考・不可繳交）';
+
+            showPopToast("已清空表單，現在可以開始填寫你的答案囉！");
+        }
+
+        // 處理學生送出表單（自動存入雲端讓老師跨裝置查看）
+        async function handleStudentSubmit(event) {
+            event.preventDefault();
+
+            // 阻擋範例模式直接送出
+            if (isDemoMode) {
+                showPopToast("目前為「範例參考模式」，不可直接繳交！請先清空表單並自行填寫。");
+                document.getElementById('demo-warning-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const name = document.getElementById('stu-name').value.trim();
+            const studentId = document.getElementById('stu-id').value.trim();
+
+            // 防護：避免複製貼上範例學號或標記
+            if (studentId === UNIFIED_DEMO_DATA.studentId || name.includes("【範例參考】")) {
+                showPopToast("請填寫你自己的真實姓名與學號，不能使用範例資料喔！");
+                return;
+            }
+
+            if (!name || !studentId) {
+                showPopToast("請填寫完整的「姓名」與「學號」喔！");
+                return;
+            }
+
+            // 取得勾選的挑戰議題
+            const checkedNodes = document.querySelectorAll('input[name="challenge-topic"]:checked');
+            let challenges = [];
+            checkedNodes.forEach(node => {
+                if (node.value === '其他') {
+                    const otherVal = document.getElementById('challenge-other-text').value.trim();
+                    challenges.push(otherVal ? `其他(${otherVal})` : '其他');
+                } else {
+                    challenges.push(node.value);
+                }
+            });
+
+            if (challenges.length === 0) {
+                showPopToast("請在第三部分至少勾選一項「挑戰議題」！");
+                return;
+            }
+
+            const submitBtn = document.getElementById('btn-submit-form');
+            const originalBtnHTML = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> 正在傳送資料...';
+
+            // 取得目前時間
+            const now = new Date();
+            const timeStr = `${now.getFullYear()}/${String(now.getMonth()+1).padStart(2,'0')}/${String(now.getDate()).padStart(2,'0')} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+            const newEntry = {
+                id: Date.now(),
+                createdAt: Date.now(),
+                name: name,
+                studentId: studentId,
+                time: timeStr,
+                app1Name: document.getElementById('app1-name').value.trim(),
+                app1Context: document.getElementById('app1-context').value.trim(),
+                app1Help: document.getElementById('app1-help').value.trim(),
+                app2Name: document.getElementById('app2-name').value.trim(),
+                app2Context: document.getElementById('app2-context').value.trim(),
+                app2Help: document.getElementById('app2-help').value.trim(),
+                aiScenario: document.getElementById('ai-scenario').value.trim(),
+                aiBefore: document.getElementById('ai-before').value.trim(),
+                aiAfter: document.getElementById('ai-after').value.trim(),
+                aiBenefit: document.getElementById('ai-benefit').value.trim(),
+                challenges: challenges,
+                challengeDesc: document.getElementById('challenge-desc').value.trim(),
+                challengeImpact: document.getElementById('challenge-impact').value.trim()
+            };
+
+            try {
+                // 優先寫入本機永久保存，確保關閉分頁也不會遺失
+                const currentLocal = loadLocalSubmissions();
+                currentLocal.unshift(newEntry);
+                saveLocalSubmissions(currentLocal);
+                submissions = currentLocal;
+                updateDashboardStats();
+
+                // 若有雲端環境則同步寫入雲端資料庫
+                if (db && currentUser) {
+                    const obsRef = collection(db, 'artifacts', appId, 'public', 'data', 'observations');
+                    await addDoc(obsRef, newEntry);
+                }
+
+                document.getElementById('observation-form').reset();
+                document.getElementById('stu-name').value = '';
+                document.getElementById('stu-id').value = '';
+
+                // 顯示學生端完成確認卡片
+                const successCard = document.getElementById('student-success-card');
+                document.getElementById('success-stu-info').innerText = `${name}（${studentId}）已於 ${timeStr} 完成繳交，感謝你的參與！`;
+                successCard.classList.remove('hidden');
+                successCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                showPopToast(`太棒了 ${name}！你的觀察表已成功繳交！`);
+            } catch (error) {
+                console.error("送出失敗:", error);
+                showPopToast("傳送時發生網路異常，請稍後再試一次！");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHTML;
+            }
+        }
+
+        // 更新後台統計數字與徽章
+        function updateDashboardStats() {
+            document.getElementById('badge-count').innerText = submissions.length;
+            document.getElementById('stat-total').innerText = `${submissions.length} 人`;
+
+            if (submissions.length === 0) {
+                document.getElementById('stat-top-challenge').innerText = "尚無資料";
+                return;
+            }
+
+            // 計算最多人選的挑戰
+            const freq = {};
+            submissions.forEach(s => {
+                s.challenges.forEach(c => {
+                    freq[c] = (freq[c] || 0) + 1;
+                });
+            });
+            let topChallenge = "資料正確性";
+            let maxCount = 0;
+            for (const [key, val] of Object.entries(freq)) {
+                if (val > maxCount) {
+                    maxCount = val;
+                    topChallenge = key;
+                }
+            }
+            document.getElementById('stat-top-challenge').innerText = topChallenge;
+        }
+
+        // 渲染教師後台學生列表
+        function renderTeacherTable() {
+            updateDashboardStats();
+            const tbody = document.getElementById('teacher-table-body');
+            const keyword = document.getElementById('teacher-search').value.toLowerCase().trim();
+            const filterTopic = document.getElementById('teacher-filter').value;
+
+            const filtered = submissions.filter(item => {
+                const matchKeyword = !keyword || 
+                    item.name.toLowerCase().includes(keyword) || 
+                    item.studentId.toLowerCase().includes(keyword) ||
+                    item.app1Name.toLowerCase().includes(keyword) ||
+                    item.app2Name.toLowerCase().includes(keyword);
+                
+                const matchTopic = filterTopic === 'ALL' || item.challenges.some(c => c.includes(filterTopic));
+                return matchKeyword && matchTopic;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="p-8 text-center text-slate-500 font-black">
+                            ${submissions.length === 0 ? '目前尚未有學生送出觀察表' : '找不到符合條件的學生作答紀錄'}
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => `
+                <tr class="hover:bg-[#FFFBEB] transition">
+                    <td class="p-4">
+                        <span class="inline-flex items-center gap-1 bg-[#22C55E] text-black border-2 border-black px-2.5 py-1 rounded-full text-xs font-black">
+                            <i class="fa-solid fa-check"></i> 已完成
+                        </span>
+                    </td>
+                    <td class="p-4">
+                        <div class="font-black text-base">${escapeHTML(item.name)}</div>
+                        <div class="text-xs font-mono text-slate-600">${escapeHTML(item.studentId)}</div>
+                    </td>
+                    <td class="p-4 text-xs font-mono text-slate-700">${escapeHTML(item.time)}</td>
+                    <td class="p-4">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="bg-[#E0F7FA] border-2 border-black px-2 py-0.5 rounded text-xs">${escapeHTML(item.app1Name)}</span>
+                            <span class="bg-[#FFF8E7] border-2 border-black px-2 py-0.5 rounded text-xs">${escapeHTML(item.app2Name)}</span>
+                        </div>
+                    </td>
+                    <td class="p-4">
+                        <div class="flex flex-wrap gap-1">
+                            ${item.challenges.map(c => `<span class="bg-[#F3E8FF] border-2 border-black px-2 py-0.5 rounded text-xs">${escapeHTML(c)}</span>`).join('')}
+                        </div>
+                    </td>
+                    <td class="p-4 text-center">
+                        <button type="button" onclick="openDetailModal(${item.id})" class="pop-btn bg-[#FFD60A] text-black font-black px-3 py-1.5 rounded-lg text-xs">
+                            <i class="fa-solid fa-eye mr-1"></i> 檢視答案
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // 開啟單一學生作答詳情視窗
+        function openDetailModal(id) {
+            const item = submissions.find(s => s.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-stu-badge').innerText = `學號：${item.studentId}`;
+            document.getElementById('modal-stu-name').innerText = `${item.name} 的觀察表回答`;
+            document.getElementById('modal-time').innerText = `繳交時間：${item.time}`;
+
+            document.getElementById('modal-content').innerHTML = `
+                <!-- 目標 1-1 -->
+                <div class="bg-white border-3 border-black rounded-xl p-4 space-y-2">
+                    <h4 class="font-black text-base bg-[#00BBF9] inline-block px-2.5 py-0.5 border-2 border-black rounded">一、教育科技應用觀察 (目標 1-1)</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <div class="bg-[#F8FAFC] border-2 border-black p-3 rounded-lg">
+                            <p class="font-black text-[#FF2A54]">【應用一】${escapeHTML(item.app1Name)}</p>
+                            <p class="mt-1"><span class="font-black">情境：</span>${escapeHTML(item.app1Context)}</p>
+                            <p class="mt-1"><span class="font-black">幫助：</span>${escapeHTML(item.app1Help)}</p>
+                        </div>
+                        <div class="bg-[#F8FAFC] border-2 border-black p-3 rounded-lg">
+                            <p class="font-black text-[#00BBF9]">【應用二】${escapeHTML(item.app2Name)}</p>
+                            <p class="mt-1"><span class="font-black">情境：</span>${escapeHTML(item.app2Context)}</p>
+                            <p class="mt-1"><span class="font-black">幫助：</span>${escapeHTML(item.app2Help)}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 目標 1-2 -->
+                <div class="bg-white border-3 border-black rounded-xl p-4 space-y-2">
+                    <h4 class="font-black text-base bg-[#FF2A54] text-white inline-block px-2.5 py-0.5 border-2 border-black rounded">二、AI 導入前後差異比較 (目標 1-2)</h4>
+                    <p><span class="font-black">選擇情境：</span>${escapeHTML(item.aiScenario)}</p>
+                    <p><span class="font-black">導入 AI 前：</span>${escapeHTML(item.aiBefore)}</p>
+                    <p><span class="font-black">導入 AI 後：</span>${escapeHTML(item.aiAfter)}</p>
+                    <p class="bg-[#FFFBEB] border-2 border-black p-2 rounded"><span class="font-black text-[#D97706]">AI 帶來的改變：</span>${escapeHTML(item.aiBenefit)}</p>
+                </div>
+
+                <!-- 目標 1-3 -->
+                <div class="bg-white border-3 border-black rounded-xl p-4 space-y-2">
+                    <h4 class="font-black text-base bg-[#9B5DE5] text-white inline-block px-2.5 py-0.5 border-2 border-black rounded">三、教育科技挑戰分析 (目標 1-3)</h4>
+                    <p><span class="font-black">勾選議題：</span>${item.challenges.map(c => `<span class="bg-[#FFD60A] border border-black px-2 py-0.5 rounded text-xs font-black mr-1">${escapeHTML(c)}</span>`).join('')}</p>
+                    <p><span class="font-black">具體說明：</span>${escapeHTML(item.challengeDesc)}</p>
+                    <p><span class="font-black">造成影響：</span>${escapeHTML(item.challengeImpact)}</p>
+                </div>
+            `;
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        // 匯出 CSV 檔案給老師存檔或批改
+        function exportCSV() {
+            if (submissions.length === 0) {
+                showPopToast("目前還沒有學生作答紀錄可以匯出喔！");
+                return;
+            }
+            const headers = ["姓名", "學號", "繳交時間", "應用一名稱", "應用一情境", "應用一幫助", "應用二名稱", "應用二情境", "應用二幫助", "AI比較情境", "導入AI前", "導入AI後", "AI優點", "挑戰議題", "挑戰具體說明", "造成影響"];
+            const rows = submissions.map(s => [
+                s.name, s.studentId, s.time,
+                s.app1Name, s.app1Context, s.app1Help,
+                s.app2Name, s.app2Context, s.app2Help,
+                s.aiScenario, s.aiBefore, s.aiAfter, s.aiBenefit,
+                s.challenges.join("、"), s.challengeDesc, s.challengeImpact
+            ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(","));
+
+            const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `單元一_教科應用與挑戰觀察表_${new Date().toISOString().slice(0,10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showPopToast("已成功匯出 CSV 成績單！");
+        }
+
+        // 清空本機測試紀錄
+        function clearAllSubmissions() {
+            submissions = [];
+            saveLocalSubmissions([]);
+            updateDashboardStats();
+            renderTeacherTable();
+            showPopToast("已清空目前瀏覽器中的作答紀錄！");
+        }
+
+        // 防範 XSS 字串跳脫
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // 將互動函式掛載至全域 window，確保手機與電腦點擊正常運作
+        window.switchView = switchView;
+        window.requestTeacherAccess = requestTeacherAccess;
+        window.closePasswordModal = closePasswordModal;
+        window.verifyTeacherPassword = verifyTeacherPassword;
+        window.lockAndExitTeacher = lockAndExitTeacher;
+        window.toggleDemoReference = toggleDemoReference;
+        window.clearDemoMode = clearDemoMode;
+        window.handleStudentSubmit = handleStudentSubmit;
+        window.renderTeacherTable = renderTeacherTable;
+        window.openDetailModal = openDetailModal;
+        window.closeDetailModal = closeDetailModal;
+        window.exportCSV = exportCSV;
+        window.clearAllSubmissions = clearAllSubmissions;
+
+        // 初始化頁面與啟動雲端同步
+        window.addEventListener('DOMContentLoaded', () => {
+            initCloudSync();
+            updateDashboardStats();
+            renderTeacherTable();
+        });
+    </script>
+</body>
+</html>
